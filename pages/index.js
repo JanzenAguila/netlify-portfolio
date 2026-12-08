@@ -413,10 +413,20 @@ export default function Home() {
                   <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>
                   <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {engineScreens.length}</small>
                 </div>
-                <dialog ref={screenshotDialog} className={styles.screenshotDialog} aria-labelledby="screen-title">
+                <dialog ref={screenshotDialog} className={styles.screenshotDialog} aria-labelledby="screen-title"
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                      event.preventDefault();
+                      changeScreen(event.key === 'ArrowLeft' ? -1 : 1);
+                    }
+                  }}>
                   <form method="dialog"><button className={styles.pdfControlButton}>Close</button></form>
-                  <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} />
-                  <h3 id="screen-title">{screenTitle}</h3>
+                  <div className={styles.engineGallery}>
+                    <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
+                    <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} />
+                    <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>
+                  </div>
+                  <h3 id="screen-title" aria-live="polite">{screenTitle}</h3>
                   <p>{screenDescription}</p>
                   <div className={styles.screenLinks}>
                     <a href="https://github.com/JanzenAguila/textsimengine-reloaded">View project on GitHub</a>
