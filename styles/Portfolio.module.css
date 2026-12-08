@@ -1204,3 +1204,24 @@
 .engineGallery button:hover { color: var(--accent-2); }
 .engineGallery small { grid-column: 2; text-align: center; }
 .engineGallery img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+
+.textFeature { display: grid; grid-template-rows: auto 1fr; }
+.textFeature p { place-self: center; }
+.engineGallery .thumbnail { min-width: 0; padding: 0; cursor: zoom-in; }
+.screenshotDialog {
+  box-sizing: border-box;
+  width: min(56rem, 94vw);
+  max-height: 92vh;
+  margin: auto;
+  padding: 1rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  background: var(--panel);
+  color: inherit;
+  text-align: center;
+}
+.screenshotDialog::backdrop { background: rgb(0 0 0 / 78%); }
+.screenshotDialog form { text-align: right; margin-bottom: .5rem; }
+.screenshotDialog img { display: block; width: 100%; max-height: 60vh; object-fit: contain; margin-bottom: .75rem; }
+.screenLinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
+.screenLinks a { color: var(--accent); }

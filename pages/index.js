@@ -71,14 +71,15 @@ function ProjectSource({ repo, name }) {
 }
 
 const engineScreens = [
-  ['story-map', 'Story map'],
-  ['scene-editor', 'Scene editor'],
-  ['playtest', 'Playtest'],
+  ['story-map', 'Story map', 'Follow the connections between scenes to see how the story branches.'],
+  ['scene-editor', 'Scene editor', 'Write the text for a scene and define the choices available to the player.'],
+  ['playtest', 'Playtest', 'Read the story as a player and try a choice to see where it leads.'],
 ];
 
 export default function Home() {
   const [screenIndex, setScreenIndex] = useState(0);
-  const [screenFile, screenTitle] = engineScreens[screenIndex];
+  const screenshotDialog = useRef(null);
+  const [screenFile, screenTitle, screenDescription] = engineScreens[screenIndex];
   const screenshot = `/images/projects/textsimengine/textsimengine-${screenFile}.jpg`;
   const changeScreen = (step) => setScreenIndex(current => (current + step + engineScreens.length) % engineScreens.length);
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -406,19 +407,29 @@ export default function Home() {
                 <h3>TextSimEngine <ProjectSource name="TextSimEngine" repo="textsimengine-reloaded" /></h3>
                 <div className={styles.engineGallery}>
                   <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
-                  <a href="https://textsimengine-reloaded-production.up.railway.app/" aria-label="Launch TextSimEngine live demo" title="Launch live demo">
+                  <button type="button" className={styles.thumbnail} aria-haspopup="dialog" aria-label={`Enlarge ${screenTitle}`} onClick={() => screenshotDialog.current.showModal()}>
                     <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} loading="lazy" />
-                  </a>
+                  </button>
                   <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>
                   <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {engineScreens.length}</small>
                 </div>
+                <dialog ref={screenshotDialog} className={styles.screenshotDialog} aria-labelledby="screen-title">
+                  <form method="dialog"><button className={styles.pdfControlButton}>Close</button></form>
+                  <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} />
+                  <h3 id="screen-title">{screenTitle}</h3>
+                  <p>{screenDescription}</p>
+                  <div className={styles.screenLinks}>
+                    <a href="https://github.com/JanzenAguila/textsimengine-reloaded">View project on GitHub</a>
+                    <a href="https://textsimengine-reloaded-production.up.railway.app/">Open live demo</a>
+                  </div>
+                </dialog>
                 <p>I built this web-based game engine for my university research on helping people create text-based games with little coding experience.</p>
               </article>
-              <article className={styles.card}>
+              <article className={`${styles.card} ${styles.textFeature}`}>
                 <h3>GachaWaif <ProjectSource name="GachaWaif" repo="gachaWaif" /></h3>
                 <p>A Python bot I built for Discord and host on Render.</p>
               </article>
-              <article className={styles.card}>
+              <article className={`${styles.card} ${styles.textFeature}`}>
                 <h3>Interactive portfolio <ProjectSource name="Interactive portfolio" repo="netlify-portfolio" /></h3>
                 <p>Use the “Ask about Janzen” chat on this page to explore my experience and projects.</p>
               </article>
