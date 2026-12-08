@@ -402,11 +402,11 @@ export default function Home() {
           <section id="featured-projects" className={styles.section} aria-labelledby="featured-title">
             <h2 id="featured-title">Featured Projects</h2>
             <div className={styles.featureGrid}>
-              <article className={`${styles.card} ${styles.engineFeature}`}>
-                <h3><a className={styles.demoTitle} href="https://textsimengine-reloaded-production.up.railway.app/">TextSimEngine</a></h3>
+              <article className={styles.card}>
+                <h3>TextSimEngine <ProjectSource name="TextSimEngine" repo="textsimengine-reloaded" /></h3>
                 <div className={styles.engineGallery}>
                   <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
-                  <a href={screenshot} aria-label={`Open full-size ${screenTitle} screenshot`}>
+                  <a href="https://textsimengine-reloaded-production.up.railway.app/" aria-label="Launch TextSimEngine live demo" title="Launch live demo">
                     <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} loading="lazy" />
                   </a>
                   <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>

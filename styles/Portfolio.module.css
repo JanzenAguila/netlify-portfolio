@@ -1156,15 +1156,14 @@
 }
 .featureGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
-  max-width: 54rem;
+  max-width: 68rem;
   margin-inline: auto;
   text-align: center;
 }
 .featureGrid h3 { display: flex; justify-content: center; align-items: center; gap: .5rem; }
 .featureGrid p { max-width: 65ch; margin-inline: auto; }
-.demoTitle { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
 .projectSource { position: relative; display: inline-flex; align-items: center; padding: .25rem; color: inherit; }
 .projectSource span {
   position: absolute;
@@ -1184,13 +1183,12 @@
 @media (max-width: 600px) {
   .featureGrid { grid-template-columns: minmax(0, 1fr); }
 }
-.engineFeature { grid-column: 1 / -1; }
 .engineGallery {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: .35rem;
-  width: min(100%, 48rem);
+  width: min(100%, 29rem);
   margin: 1rem auto;
 }
 .engineGallery button {
