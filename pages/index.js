@@ -380,6 +380,38 @@ export default function Home() {
             </article>
           </section>
 
+          <section id="featured-projects" className={styles.section} aria-labelledby="featured-title">
+            <h2 id="featured-title">Featured Projects</h2>
+            <div className={styles.featureGrid}>
+              <article className={`${styles.card} ${styles.engineFeature}`}>
+                <h3>TextSimEngine</h3>
+                <div className={styles.engineGallery}>
+                  {['Story map', 'Scene editor', 'Playtest'].map((caption) => {
+                    const src = '/images/projects/textsimengine/textsimengine-' + caption.toLowerCase().replace(' ', '-') + '.jpg';
+                    return (
+                      <a key={caption} href={src} aria-label={`View full-size ${caption.toLowerCase()} screenshot`}>
+                        <img src={src} alt="" loading="lazy" />
+                        <span>{caption}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+                <p>I built this web-based game engine for my university research on helping people create text-based games with little coding experience.</p>
+                <a href="https://textsimengine-reloaded-production.up.railway.app/">Launch TextSimEngine ↗</a>
+              </article>
+              <article className={styles.card}>
+                <h3>GachaWaif</h3>
+                <p>A Python bot I built for Discord and host on Render.</p>
+                <a href="https://github.com/JanzenAguila/gachaWaif">Explore the bot source ↗</a>
+              </article>
+              <article className={styles.card}>
+                <h3>Interactive portfolio</h3>
+                <p>Use the “Ask about Janzen” chat on this page to explore my experience and projects.</p>
+                <a href="https://github.com/JanzenAguila/netlify-portfolio">View portfolio source ↗</a>
+              </article>
+            </div>
+          </section>
+
           <section ref={registerReveal('skills')} data-reveal-id="skills" className={`${styles.section} ${revealClass('skills')}`}>
             <h2>Core Strengths</h2>
             <p className={styles.sectionLead}>
