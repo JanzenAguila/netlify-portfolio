@@ -61,7 +61,17 @@ function isShowcaseProject(project) {
   return hasSolidDescription && !hasPlaceholderContent;
 }
 
+const engineScreens = [
+  ['story-map', 'Story map'],
+  ['scene-editor', 'Scene editor'],
+  ['playtest', 'Playtest'],
+];
+
 export default function Home() {
+  const [screenIndex, setScreenIndex] = useState(0);
+  const [screenFile, screenTitle] = engineScreens[screenIndex];
+  const screenshot = `/images/projects/textsimengine/textsimengine-${screenFile}.jpg`;
+  const changeScreen = (step) => setScreenIndex(current => (current + step + engineScreens.length) % engineScreens.length);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [visibleSections, setVisibleSections] = useState({});
   const [activeDocument, setActiveDocument] = useState(null);
@@ -386,15 +396,12 @@ export default function Home() {
               <article className={`${styles.card} ${styles.engineFeature}`}>
                 <h3>TextSimEngine</h3>
                 <div className={styles.engineGallery}>
-                  {['Story map', 'Scene editor', 'Playtest'].map((caption) => {
-                    const src = '/images/projects/textsimengine/textsimengine-' + caption.toLowerCase().replace(' ', '-') + '.jpg';
-                    return (
-                      <a key={caption} href={src} aria-label={`View full-size ${caption.toLowerCase()} screenshot`}>
-                        <img src={src} alt="" loading="lazy" />
-                        <span>{caption}</span>
-                      </a>
-                    );
-                  })}
+                  <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
+                  <a href={screenshot} aria-label={`Open full-size ${screenTitle} screenshot`}>
+                    <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} loading="lazy" />
+                  </a>
+                  <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>
+                  <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {engineScreens.length}</small>
                 </div>
                 <p>I built this web-based game engine for my university research on helping people create text-based games with little coding experience.</p>
                 <a href="https://textsimengine-reloaded-production.up.railway.app/">Launch TextSimEngine ↗</a>

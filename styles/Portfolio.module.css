@@ -1160,12 +1160,26 @@
   gap: 1rem;
 }
 .featureGrid article { display: flex; flex-direction: column; }
-.featureGrid a { margin-top: auto; padding-top: .75rem; color: var(--accent); font-weight: 600; }
-.featureGrid .engineFeature {
-  border-top: 4px solid var(--accent-2);
-  background-image: linear-gradient(120deg, transparent 40%, rgba(13, 148, 136, .12));
-}
+.featureGrid article > a { margin-top: auto; padding-top: .75rem; color: var(--accent); font-weight: 600; }
 .engineFeature { grid-column: 1 / -1; }
-.engineGallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .85rem; }
+.engineGallery {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem;
+  width: min(100%, 48rem);
+  margin: 1rem auto;
+}
+.engineGallery button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 2rem;
+  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.engineGallery button:hover { color: var(--accent-2); }
+.engineGallery small { grid-column: 2; text-align: center; }
 .engineGallery img { display: block; width: 100%; height: auto; border-radius: .4rem; }
-.engineGallery span { display: block; margin-top: .35rem; }
