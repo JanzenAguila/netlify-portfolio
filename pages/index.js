@@ -61,6 +61,15 @@ function isShowcaseProject(project) {
   return hasSolidDescription && !hasPlaceholderContent;
 }
 
+function ProjectSource({ repo, name }) {
+  return (
+    <a className={styles.projectSource} href={`https://github.com/JanzenAguila/${repo}`} aria-label={`View ${name} on GitHub`}>
+      <FaGithub aria-hidden="true" />
+      <span aria-hidden="true">View on GitHub</span>
+    </a>
+  );
+}
+
 const engineScreens = [
   ['story-map', 'Story map'],
   ['scene-editor', 'Scene editor'],
@@ -394,7 +403,7 @@ export default function Home() {
             <h2 id="featured-title">Featured Projects</h2>
             <div className={styles.featureGrid}>
               <article className={`${styles.card} ${styles.engineFeature}`}>
-                <h3>TextSimEngine</h3>
+                <h3><a className={styles.demoTitle} href="https://textsimengine-reloaded-production.up.railway.app/">TextSimEngine</a></h3>
                 <div className={styles.engineGallery}>
                   <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
                   <a href={screenshot} aria-label={`Open full-size ${screenTitle} screenshot`}>
@@ -404,17 +413,14 @@ export default function Home() {
                   <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {engineScreens.length}</small>
                 </div>
                 <p>I built this web-based game engine for my university research on helping people create text-based games with little coding experience.</p>
-                <a href="https://textsimengine-reloaded-production.up.railway.app/">Launch TextSimEngine ↗</a>
               </article>
               <article className={styles.card}>
-                <h3>GachaWaif</h3>
+                <h3>GachaWaif <ProjectSource name="GachaWaif" repo="gachaWaif" /></h3>
                 <p>A Python bot I built for Discord and host on Render.</p>
-                <a href="https://github.com/JanzenAguila/gachaWaif">Explore the bot source ↗</a>
               </article>
               <article className={styles.card}>
-                <h3>Interactive portfolio</h3>
+                <h3>Interactive portfolio <ProjectSource name="Interactive portfolio" repo="netlify-portfolio" /></h3>
                 <p>Use the “Ask about Janzen” chat on this page to explore my experience and projects.</p>
-                <a href="https://github.com/JanzenAguila/netlify-portfolio">View portfolio source ↗</a>
               </article>
             </div>
           </section>
