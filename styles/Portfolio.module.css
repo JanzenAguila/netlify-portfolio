@@ -1195,7 +1195,9 @@
   border: 0;
   background: transparent;
   color: var(--accent);
-  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
   line-height: 1;
   min-width: 44px;
   min-height: 44px;
@@ -1205,8 +1207,6 @@
 .projectGallery small { grid-column: 2; text-align: center; }
 .projectGallery img { display: block; width: 100%; height: auto; border-radius: .4rem; }
 
-.textFeature { display: grid; grid-template-rows: auto 1fr; }
-.textFeature p { place-self: center; }
 .projectGallery .thumbnail { min-width: 0; padding: 0; cursor: zoom-in; }
 .projectGallery .thumbnail img { aspect-ratio: 16 / 10; object-fit: contain; }
 .screenshotDialog {

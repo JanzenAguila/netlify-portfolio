@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Image from 'next/image';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { FaFacebookF, FaGithub, FaLinkedinIn, FaMailBulk, FaMoon, FaSkype, FaSun } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaFacebookF, FaGithub, FaLinkedinIn, FaMailBulk, FaMoon, FaSkype, FaSun } from 'react-icons/fa';
 import styles from '@styles/Portfolio.module.css';
 import ProfileChat from '@components/ProfileChat';
 
@@ -71,15 +71,21 @@ function ProjectSource({ repo, name }) {
 }
 
 const engineScreens = [
-  ['story-map', 'Story map', 'Follow the connections between scenes to see how the story branches.'],
-  ['scene-editor', 'Scene editor', 'Write the text for a scene and define the choices available to the player.'],
-  ['playtest', 'Playtest', 'Read the story as a player and try a choice to see where it leads.'],
+  ['textsimengine-story-map', 'Story map', 'Follow the connections between scenes to see how the story branches.'],
+  ['textsimengine-scene-editor', 'Scene editor', 'Write the text for a scene and define the choices available to the player.'],
+  ['textsimengine-playtest', 'Playtest', 'Read the story as a player and try a choice to see where it leads.'],
 ];
 
 const gachaScreens = [
   ['enterprise-spawn', 'Enterprise spawn', 'Enterprise from Azur Lane appears as a common character in Discord.'],
   ['command-help', 'Command help', 'SilverHairBot lists commands for music playback and daily rewards.'],
   ['ai-reply', 'AI reply', 'Mention SilverHairBot to get a three-step checklist for hosting a Discord game night.'],
+];
+
+const portfolioScreens = [
+  ['Portfolio-Homepage', 'Homepage', 'The portfolio introduces my work and lets visitors ask about my experience.'],
+  ['Portfolio-Featured-Projects', 'Featured projects', 'Browse project screenshots and follow links to source code and demos.'],
+  ['Portfolio-Experience', 'Recent experience', 'Explore my roles, responsibilities, and technology stacks in the experience timeline.'],
 ];
 
 function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
@@ -94,11 +100,11 @@ function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
   return (
     <>
       <div className={styles.projectGallery}>
-        <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>{'<'}</button>
+        <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}><FaChevronLeft aria-hidden="true" /></button>
         <button type="button" className={styles.thumbnail} aria-haspopup="dialog" aria-label={`Enlarge ${screenTitle}`} onClick={() => screenshotDialog.current.showModal()}>
           <img src={screenshot} alt={imageAlt} loading="lazy" />
         </button>
-        <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>{'>'}</button>
+        <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}><FaChevronRight aria-hidden="true" /></button>
         <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {screens.length}</small>
       </div>
       <dialog ref={screenshotDialog} className={styles.screenshotDialog} aria-labelledby={titleId}
@@ -110,15 +116,15 @@ function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
         }}>
         <form method="dialog"><button className={styles.pdfControlButton}>Close</button></form>
         <div className={styles.projectGallery}>
-          <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>{'<'}</button>
-          <img src={screenshot} alt={imageAlt} loading="lazy" />
-          <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>{'>'}</button>
+          <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}><FaChevronLeft aria-hidden="true" /></button>
+          <img src={screenshot} alt={imageAlt} />
+          <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}><FaChevronRight aria-hidden="true" /></button>
         </div>
         <h3 id={titleId} aria-live="polite">{screenTitle}</h3>
         <p>{screenDescription}</p>
         <div className={styles.screenLinks}>
           <a href={`https://github.com/JanzenAguila/${repo}`}>View project on GitHub</a>
-          <a href={demoUrl}>{demoLabel}</a>
+          {demoUrl && <a href={demoUrl}>{demoLabel}</a>}
         </div>
       </dialog>
     </>
@@ -471,8 +477,14 @@ export default function Home() {
                 />
                 <p>A Discord character-collecting bot I originally built in Python. The gallery shows character spawns, slash commands, and AI replies in SilverHairBot.</p>
               </article>
-              <article className={`${styles.card} ${styles.textFeature}`}>
+              <article className={styles.card}>
                 <h3>Interactive portfolio <ProjectSource name="Interactive portfolio" repo="netlify-portfolio" /></h3>
+                <ProjectGallery
+                  name="Interactive portfolio"
+                  repo="netlify-portfolio"
+                  folder="portfolio"
+                  screens={portfolioScreens}
+                />
                 <p>Use the “Ask about Janzen” chat on this page to explore my experience and projects.</p>
               </article>
             </div>
