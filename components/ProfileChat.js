@@ -24,25 +24,33 @@ export default function ProfileChat() {
     launcher.current?.focus();
   }
 
-  async function send(text) {
-    if (busy || !text.trim()) return;
-    const history = [...messages.slice(-10), { role: 'user', content: text.trim() }];
+  async function send(text, retry = false) {
+    const content = text.trim();
+    if (request.current || !content) return;
+
+    const previousMessages = retry ? messages.slice(0, -1) : messages;
+    const question = { role: 'user', content };
+    const history = [...previousMessages, question];
+    const context = [...previousMessages.filter(message => !message.failed).slice(-10), question];
+    const controller = new AbortController();
+    request.current = controller;
+    setMessages(history);
+    if (!retry) setInput('');
     setBusy(true);
     setError('');
-    setInput(text);
-    request.current = new AbortController();
-    const timeout = setTimeout(() => request.current?.abort(), 65000);
+    const timeout = setTimeout(() => controller.abort(), 65000);
     try {
-      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }), signal: request.current.signal });
+      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: context }), signal: controller.signal });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'The assistant is unavailable. Please try again later.');
       if (typeof result.answer !== 'string') throw new Error('The assistant could not reply. Please try again.');
       setMessages([...history, { role: 'assistant', content: result.answer }]);
-      setInput('');
     } catch (failure) {
+      setMessages([...previousMessages, { ...question, failed: true }]);
       setError(failure.name === 'AbortError' ? 'The free assistant took too long. Please try again later.' : failure.message);
     } finally {
       clearTimeout(timeout);
+      request.current = null;
       setBusy(false);
     }
   }
@@ -61,7 +69,12 @@ export default function ProfileChat() {
             {messages.map((message, index) => <div key={index} className={message.role === 'user' ? styles.user : styles.reply}><strong>{message.role === 'user' ? 'You' : 'Assistant'}</strong><p>{message.content}</p></div>)}
             {busy && <p role="status">Checking Janzen’s profile…</p>}
           </div>
-          {error && <p className={styles.error} role="alert">{error}</p>}
+          {error && (
+            <div className={styles.error}>
+              <span role="alert">{error}</span>
+              <button className={styles.retry} type="button" onClick={() => send(messages.at(-1).content, true)}>Retry</button>
+            </div>
+          )}
           <form className={styles.form} onSubmit={event => { event.preventDefault(); send(input); }}>
             <label className={styles.label} htmlFor="chat-message">Your question about Janzen</label>
             <div className={styles.inputRow}><input id="chat-message" ref={field} value={input} maxLength={2000} onChange={event => setInput(event.target.value)} placeholder="Ask about Janzen…" autoComplete="off" /><button className={styles.sendIcon} type="submit" aria-label="Send message" disabled={busy || !input.trim()}><FaArrowUp aria-hidden="true" /></button></div>
