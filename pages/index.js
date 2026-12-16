@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaMailBulk, FaMoon, FaSkype, FaSun } from 'react-icons/fa';
 import styles from '@styles/Portfolio.module.css';
 import ProfileChat from '@components/ProfileChat';
@@ -76,12 +76,56 @@ const engineScreens = [
   ['playtest', 'Playtest', 'Read the story as a player and try a choice to see where it leads.'],
 ];
 
-export default function Home() {
+const gachaScreens = [
+  ['enterprise-spawn', 'Enterprise spawn', 'Enterprise from Azur Lane appears as a common character in Discord.'],
+  ['command-help', 'Command help', 'SilverHairBot lists commands for music playback and daily rewards.'],
+  ['ai-reply', 'AI reply', 'Mention SilverHairBot to get a three-step checklist for hosting a Discord game night.'],
+];
+
+function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
   const [screenIndex, setScreenIndex] = useState(0);
   const screenshotDialog = useRef(null);
-  const [screenFile, screenTitle, screenDescription] = engineScreens[screenIndex];
-  const screenshot = `/images/projects/textsimengine/textsimengine-${screenFile}.jpg`;
-  const changeScreen = (step) => setScreenIndex(current => (current + step + engineScreens.length) % engineScreens.length);
+  const titleId = useId();
+  const [screenFile, screenTitle, screenDescription] = screens[screenIndex];
+  const screenshot = `/images/projects/${folder}/${screenFile}.jpg`;
+  const imageAlt = `${name}: ${screenTitle}`;
+  const changeScreen = (step) => setScreenIndex(current => (current + step + screens.length) % screens.length);
+
+  return (
+    <>
+      <div className={styles.projectGallery}>
+        <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>{'<'}</button>
+        <button type="button" className={styles.thumbnail} aria-haspopup="dialog" aria-label={`Enlarge ${screenTitle}`} onClick={() => screenshotDialog.current.showModal()}>
+          <img src={screenshot} alt={imageAlt} loading="lazy" />
+        </button>
+        <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>{'>'}</button>
+        <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {screens.length}</small>
+      </div>
+      <dialog ref={screenshotDialog} className={styles.screenshotDialog} aria-labelledby={titleId}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            changeScreen(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}>
+        <form method="dialog"><button className={styles.pdfControlButton}>Close</button></form>
+        <div className={styles.projectGallery}>
+          <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>{'<'}</button>
+          <img src={screenshot} alt={imageAlt} loading="lazy" />
+          <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>{'>'}</button>
+        </div>
+        <h3 id={titleId} aria-live="polite">{screenTitle}</h3>
+        <p>{screenDescription}</p>
+        <div className={styles.screenLinks}>
+          <a href={`https://github.com/JanzenAguila/${repo}`}>View project on GitHub</a>
+          <a href={demoUrl}>{demoLabel}</a>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [visibleSections, setVisibleSections] = useState({});
   const [activeDocument, setActiveDocument] = useState(null);
@@ -405,39 +449,27 @@ export default function Home() {
             <div className={styles.featureGrid}>
               <article className={styles.card}>
                 <h3>TextSimEngine <ProjectSource name="TextSimEngine" repo="textsimengine-reloaded" /></h3>
-                <div className={styles.engineGallery}>
-                  <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
-                  <button type="button" className={styles.thumbnail} aria-haspopup="dialog" aria-label={`Enlarge ${screenTitle}`} onClick={() => screenshotDialog.current.showModal()}>
-                    <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} loading="lazy" />
-                  </button>
-                  <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>
-                  <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {engineScreens.length}</small>
-                </div>
-                <dialog ref={screenshotDialog} className={styles.screenshotDialog} aria-labelledby="screen-title"
-                  onKeyDown={(event) => {
-                    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-                      event.preventDefault();
-                      changeScreen(event.key === 'ArrowLeft' ? -1 : 1);
-                    }
-                  }}>
-                  <form method="dialog"><button className={styles.pdfControlButton}>Close</button></form>
-                  <div className={styles.engineGallery}>
-                    <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}>‹</button>
-                    <img src={screenshot} alt={`TextSimEngine ${screenTitle}`} />
-                    <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}>›</button>
-                  </div>
-                  <h3 id="screen-title" aria-live="polite">{screenTitle}</h3>
-                  <p>{screenDescription}</p>
-                  <div className={styles.screenLinks}>
-                    <a href="https://github.com/JanzenAguila/textsimengine-reloaded">View project on GitHub</a>
-                    <a href="https://textsimengine-reloaded-production.up.railway.app/">Open live demo</a>
-                  </div>
-                </dialog>
+                <ProjectGallery
+                  name="TextSimEngine"
+                  repo="textsimengine-reloaded"
+                  folder="textsimengine"
+                  screens={engineScreens}
+                  demoUrl="https://textsimengine-reloaded-production.up.railway.app/"
+                  demoLabel="Open live demo"
+                />
                 <p>I built this web-based game engine for my university research on helping people create text-based games with little coding experience.</p>
               </article>
-              <article className={`${styles.card} ${styles.textFeature}`}>
+              <article className={styles.card}>
                 <h3>GachaWaif <ProjectSource name="GachaWaif" repo="gachaWaif" /></h3>
-                <p>A Python bot I built for Discord and host on Render.</p>
+                <ProjectGallery
+                  name="GachaWaif"
+                  repo="gachaWaif"
+                  folder="gachawaif"
+                  screens={gachaScreens}
+                  demoUrl="/images/projects/gachawaif/discord-demo.webm"
+                  demoLabel="Watch the Discord demo"
+                />
+                <p>A Discord character-collecting bot I originally built in Python. The gallery shows character spawns, slash commands, and AI replies in SilverHairBot.</p>
               </article>
               <article className={`${styles.card} ${styles.textFeature}`}>
                 <h3>Interactive portfolio <ProjectSource name="Interactive portfolio" repo="netlify-portfolio" /></h3>

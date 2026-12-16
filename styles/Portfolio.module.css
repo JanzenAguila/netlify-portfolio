@@ -1183,7 +1183,7 @@
 @media (max-width: 600px) {
   .featureGrid { grid-template-columns: minmax(0, 1fr); }
 }
-.engineGallery {
+.projectGallery {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -1191,7 +1191,7 @@
   width: min(100%, 29rem);
   margin: 1rem auto;
 }
-.engineGallery button {
+.projectGallery button {
   border: 0;
   background: transparent;
   color: var(--accent);
@@ -1201,13 +1201,14 @@
   min-height: 44px;
   cursor: pointer;
 }
-.engineGallery button:hover { color: var(--accent-2); }
-.engineGallery small { grid-column: 2; text-align: center; }
-.engineGallery img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+.projectGallery button:hover { color: var(--accent-2); }
+.projectGallery small { grid-column: 2; text-align: center; }
+.projectGallery img { display: block; width: 100%; height: auto; border-radius: .4rem; }
 
 .textFeature { display: grid; grid-template-rows: auto 1fr; }
 .textFeature p { place-self: center; }
-.engineGallery .thumbnail { min-width: 0; padding: 0; cursor: zoom-in; }
+.projectGallery .thumbnail { min-width: 0; padding: 0; cursor: zoom-in; }
+.projectGallery .thumbnail img { aspect-ratio: 16 / 10; object-fit: contain; }
 .screenshotDialog {
   box-sizing: border-box;
   width: min(56rem, 94vw);
@@ -1225,6 +1226,8 @@
 }
 .screenshotDialog::backdrop { background: rgb(0 0 0 / 78%); }
 .screenshotDialog form { text-align: right; margin-bottom: .5rem; }
-.screenshotDialog .engineGallery { width: 100%; margin: 0 auto .75rem; }
+.screenshotDialog .projectGallery { width: 100%; margin: 0 auto .75rem; }
 .screenLinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
 .screenLinks a { color: var(--accent); }
+
+.screenshotDialog .projectGallery img { max-height: 66dvh; object-fit: contain; }
