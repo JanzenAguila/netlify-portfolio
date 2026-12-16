@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Image from 'next/image';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaFacebookF, FaGithub, FaLinkedinIn, FaMailBulk, FaMoon, FaSkype, FaSun } from 'react-icons/fa';
 import styles from '@styles/Portfolio.module.css';
 import ProfileChat from '@components/ProfileChat';
@@ -88,6 +88,26 @@ const portfolioScreens = [
   ['Portfolio-Experience', 'Recent experience', 'Explore my roles, responsibilities, and technology stacks in the experience timeline.'],
 ];
 
+function GalleryImage({ src, alt, loading }) {
+  const [pending, setPending] = useState(true);
+  const checkImage = useCallback((image) => {
+    if (image?.complete) setPending(false);
+  }, []);
+
+  return (
+    <span className={styles.galleryImage} data-pending={pending} aria-busy={pending}>
+      <img
+        ref={checkImage}
+        src={src}
+        alt={alt}
+        loading={loading}
+        onLoad={() => setPending(false)}
+        onError={() => setPending(false)}
+      />
+    </span>
+  );
+}
+
 function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
   const [screenIndex, setScreenIndex] = useState(0);
   const screenshotDialog = useRef(null);
@@ -102,7 +122,7 @@ function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
       <div className={styles.projectGallery}>
         <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}><FaChevronLeft aria-hidden="true" /></button>
         <button type="button" className={styles.thumbnail} aria-haspopup="dialog" aria-label={`Enlarge ${screenTitle}`} onClick={() => screenshotDialog.current.showModal()}>
-          <img src={screenshot} alt={imageAlt} loading="lazy" />
+          <GalleryImage key={screenshot} src={screenshot} alt={imageAlt} loading="lazy" />
         </button>
         <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}><FaChevronRight aria-hidden="true" /></button>
         <small aria-live="polite">{screenTitle} · {screenIndex + 1} / {screens.length}</small>
@@ -117,7 +137,7 @@ function ProjectGallery({ name, repo, folder, screens, demoUrl, demoLabel }) {
         <form method="dialog"><button className={styles.pdfControlButton}>Close</button></form>
         <div className={styles.projectGallery}>
           <button type="button" aria-label="Previous screenshot" onClick={() => changeScreen(-1)}><FaChevronLeft aria-hidden="true" /></button>
-          <img src={screenshot} alt={imageAlt} />
+          <GalleryImage key={screenshot} src={screenshot} alt={imageAlt} />
           <button type="button" aria-label="Next screenshot" onClick={() => changeScreen(1)}><FaChevronRight aria-hidden="true" /></button>
         </div>
         <h3 id={titleId} aria-live="polite">{screenTitle}</h3>
