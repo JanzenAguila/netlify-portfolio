@@ -191,7 +191,7 @@ export default function Home() {
 
     return [...new Set([...prioritizedStrengths, ...getTopSkills(24)])].slice(0, 16);
   }, []);
-  const featuredProjects = projects.filter(isShowcaseProject).slice(0, 10);
+  const featuredProjects = projects.filter(isShowcaseProject).filter((project, index) => index < 10 || project.demoVideo);
   const timelineExperiences = useMemo(
     () =>
       [...experiences].sort((a, b) => {
@@ -602,6 +602,12 @@ export default function Home() {
                         ))}
                       </ul>
                       <p className={styles.tags}>{(project.technologies || []).slice(0, 6).join(' | ')}</p>
+                      {project.demoVideo && (
+                        <figure className={styles.projectDemo}>
+                          <figcaption>{project.demoVideo.title}</figcaption>
+                          <video controls playsInline preload="metadata" aria-label={project.demoVideo.title} src={project.demoVideo.src} />
+                        </figure>
+                      )}
                     </>
                   ) : null}
                 </article>

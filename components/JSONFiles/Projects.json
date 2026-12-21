@@ -243,6 +243,10 @@
         "name": "Ayala Sureseats Theater Booking Application",
         "cover": "",
         "description": "Ayala Land Inc.",
+        "demoVideo": {
+            "src": "/images/projects/sureseats/sureseats-checkout-demo.webm",
+            "title": "SureSeats booking and checkout demo"
+        },
         "description_detailed": [ 
             "Engineered the payment structure for the online website using Paymongo’s online payment API.",
             "Developed, debugged, and assisted with several functions including but not limited to sitewide search, guest login, seat map control, general UI improvements, and various functions in the application’s backend API.",

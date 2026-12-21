@@ -1248,6 +1248,22 @@
 .screenLinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
 .screenLinks a { color: var(--accent); }
 
+.projectDemo {
+  margin: 1rem 0 0;
+}
+
+.projectDemo figcaption {
+  margin-bottom: .45rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.projectDemo video {
+  display: block;
+  width: 100%;
+  border-radius: .4rem;
+}
+
 .screenshotDialog .galleryImage[data-pending='true'],
 .screenshotDialog .projectGallery img { max-height: 66dvh; }
 .screenshotDialog .projectGallery img { object-fit: contain; }
