@@ -55,11 +55,8 @@ function getTopSkills(limit = 12) {
     .map(([tech]) => tech);
 }
 
-function isShowcaseProject(project) {
-  const hasPlaceholderContent = (project.description_detailed || []).some((line) => line.includes('String Test'));
-  const hasSolidDescription = (project.description_detailed || []).length > 0;
-  return hasSolidDescription && !hasPlaceholderContent;
-}
+const professionalProjects = projects.filter(project => project.category === 'professional');
+const sanriogotchi = projects.find(project => project.name === 'Sanriogotchi');
 
 function ProjectSource({ repo, name }) {
   return (
@@ -191,7 +188,6 @@ export default function Home() {
 
     return [...new Set([...prioritizedStrengths, ...getTopSkills(24)])].slice(0, 16);
   }, []);
-  const featuredProjects = projects.filter(isShowcaseProject).filter((project, index) => index < 10 || project.demoVideo);
   const timelineExperiences = useMemo(
     () =>
       [...experiences].sort((a, b) => {
@@ -470,9 +466,26 @@ export default function Home() {
             </article>
           </section>
 
-          <section id="featured-projects" className={styles.section} aria-labelledby="featured-title">
-            <h2 id="featured-title">Featured Projects</h2>
+          <section id="personal-projects" className={styles.section} aria-labelledby="personal-title">
+            <h2 id="personal-title">Personal Projects</h2>
             <div className={styles.featureGrid}>
+              <article className={styles.card}>
+                <h3>SilverHairBot <ProjectSource name="SilverHairBot" repo="silverhairbot" /></h3>
+                <ProjectGallery
+                  name="SilverHairBot"
+                  repo="silverhairbot"
+                  folder="gachawaif"
+                  screens={gachaScreens}
+                  demoUrl="/images/projects/gachawaif/discord-demo.webm"
+                  demoLabel="Watch the Discord demo"
+                />
+                <p>I built SilverHairBot for a Discord server I share with friends. Mention the bot, or reply to it with the mention enabled, to ask its AI a question using the recent conversation as context.</p>
+                <ul className={styles.commandList}>
+                  <li><code>/remember</code> submits a fact or link for later recall. Ask about the topic again in your own words.</li>
+                  <li><code>/spawn</code> reveals a random character. Use <code>/negotiate</code> to offer another collector coins for one of theirs.</li>
+                  <li><code>/play</code> requests a song, and <code>/queue</code> shows what’s coming up.</li>
+                </ul>
+              </article>
               <article className={styles.card}>
                 <h3>TextSimEngine <ProjectSource name="TextSimEngine" repo="textsimengine-reloaded" /></h3>
                 <ProjectGallery
@@ -483,19 +496,23 @@ export default function Home() {
                   demoUrl="https://textsimengine-reloaded-production.up.railway.app/"
                   demoLabel="Open live demo"
                 />
-                <p>I built this web-based game engine for my university research on helping people create text-based games with little coding experience.</p>
+                <p>I built this web-based game engine so writers can map branching stories, edit scenes, and playtest choices with little coding experience.</p>
               </article>
               <article className={styles.card}>
-                <h3>GachaWaif <ProjectSource name="GachaWaif" repo="gachaWaif" /></h3>
+                <h3>{sanriogotchi.name} <ProjectSource name={sanriogotchi.name} repo="sanriogotchi" /></h3>
                 <ProjectGallery
-                  name="GachaWaif"
-                  repo="gachaWaif"
-                  folder="gachawaif"
-                  screens={gachaScreens}
-                  demoUrl="/images/projects/gachawaif/discord-demo.webm"
-                  demoLabel="Watch the Discord demo"
+                  name={sanriogotchi.name}
+                  repo="sanriogotchi"
+                  folder="sanriogotchi"
+                  screens={[
+                    ['pet', 'Pochacco’s greeting', 'Tap Pochacco to receive a greeting that uses your chosen name.'],
+                    ['welcome', 'Welcome screen', 'The game asks for your name before you meet Pochacco.'],
+                  ]}
+                  demoUrl="https://sanriogotchi.vercel.app/"
+                  demoLabel="Play Sanriogotchi"
                 />
-                <p>A Discord character-collecting bot I originally built in Python. The gallery shows character spawns, slash commands, and AI replies in SilverHairBot.</p>
+                <p className={styles.tags}>{sanriogotchi.technologies.join(' · ')}</p>
+                {sanriogotchi.description_detailed.map(line => <p key={line}>{line}</p>)}
               </article>
               <article className={styles.card}>
                 <h3>Interactive portfolio <ProjectSource name="Interactive portfolio" repo="netlify-portfolio" /></h3>
@@ -572,13 +589,15 @@ export default function Home() {
           </section>
 
           <section
+            id="featured-projects"
+            aria-labelledby="professional-title"
             ref={registerReveal('projects')}
             data-reveal-id="projects"
             className={`${styles.section} ${revealClass('projects')}`}
           >
-            <h2>Selected Projects</h2>
+            <h2 id="professional-title">Professional Projects</h2>
             <div className={styles.cardGrid}>
-              {featuredProjects.map((project, idx) => (
+              {professionalProjects.map((project, idx) => (
                 <article
                   key={project.name}
                   className={`${styles.card} ${styles.expandableItem} ${expanded.projects[project.name] ? styles.isExpanded : styles.isCollapsed}`}
@@ -629,13 +648,12 @@ export default function Home() {
                   style={{ '--delay': `${(idx + 1) * 60}ms` }}
                 >
                   <div className={styles.listWithLogo}>
-                    <Image
+                    <img
                       src={`/${item.logo}`}
                       alt={`${item.name} logo`}
                       className={styles.listLogo}
                       width={56}
                       height={56}
-                      sizes="56px"
                       loading="lazy"
                     />
                     <div>
@@ -669,13 +687,12 @@ export default function Home() {
                   style={{ '--delay': `${(idx + 1) * 70}ms` }}
                 >
                   <div className={styles.listWithLogo}>
-                    <Image
+                    <img
                       src={`/${group.logo}`}
                       alt={`${group.name} logo`}
                       className={styles.listLogo}
                       width={56}
                       height={56}
-                      sizes="56px"
                       loading="lazy"
                     />
                     <div>

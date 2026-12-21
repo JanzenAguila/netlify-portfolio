@@ -1138,14 +1138,17 @@
 }
 .featureGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   max-width: 68rem;
   margin-inline: auto;
   text-align: center;
 }
 .featureGrid h3 { display: flex; justify-content: center; align-items: center; gap: .5rem; }
+.cardGrid > article:last-child:nth-child(odd),
+.featureGrid > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .featureGrid p { max-width: 65ch; margin-inline: auto; }
+.featureGrid h4 { margin: 1.25rem 0 0; }
 .projectSource { position: relative; display: inline-flex; align-items: center; padding: .25rem; color: inherit; }
 .projectSource span {
   position: absolute;
@@ -1162,7 +1165,7 @@
   pointer-events: none;
 }
 .projectSource:hover span, .projectSource:focus-visible span { opacity: 1; }
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .featureGrid { grid-template-columns: minmax(0, 1fr); }
 }
 .projectGallery {
@@ -1267,3 +1270,14 @@
 .screenshotDialog .galleryImage[data-pending='true'],
 .screenshotDialog .projectGallery img { max-height: 66dvh; }
 .screenshotDialog .projectGallery img { object-fit: contain; }
+
+
+.card .commandList {
+  text-align: left;
+  line-height: 1.55;
+}
+
+.commandList code {
+  color: var(--accent);
+  white-space: nowrap;
+}

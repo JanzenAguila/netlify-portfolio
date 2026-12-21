@@ -1,6 +1,41 @@
 [
     {
+        "name": "SCaaS Efficiency Tracker (SET)",
+        "category": "professional",
+        "description": "Asurion - Repair operations (Production)",
+        "description_detailed": [
+            "Helped build a repair-floor tracker for operator stages, finished goods, and downtime.",
+            "Guided AI-assisted implementation across the React interface, Java API, scheduled Java jobs, and SQL.",
+            "Used Cursor to fetch the Jira ticket and run Playwright checks against its acceptance criteria. One example is break tracking. Starting a break signs the operator out automatically. After sign-in, the break continues until the operator starts logging work.",
+            "Supported delivery through development, QA, user acceptance testing, and production change requests."
+        ],
+        "technologies": ["React", "Java", "SQL", "Playwright", "Jira"],
+        "images": [], "teammates": [], "cover": "", "url": ""
+    },
+    {
+        "name": "Blancco Scanning Tool (BST)",
+        "category": "professional",
+        "description": "Asurion - Device erasure log lookup (Pre-production)",
+        "description_detailed": [
+            "Helped build a lookup tool for filtering device wipe records and inspecting erasure results from the Blancco API.",
+            "Configured AI-assisted planning and implementation in GitHub Actions with Claude models through Vertex AI. Verified the resulting behavior locally with Playwright against Jira acceptance criteria."
+        ],
+        "technologies": ["Blancco API", "GitHub Actions", "Vertex AI", "Playwright", "Jira"],
+        "images": [], "teammates": [], "cover": "", "url": ""
+    },
+    {
+        "name": "Sanriogotchi",
+        "description": "Browser-based virtual pet",
+        "description_detailed": [
+            "I built a virtual pet for my partner and kept improving it as she played. Her feedback shaped the care controls, new minigames, and fixes to games she tried.",
+            "Players can tap to tidy up after snacks or rename themselves without resetting their pet's meters. I documented changes in the app, including a fix for a stuck timing marker in Sparkle Tap."
+        ],
+        "technologies": ["Astro", "TypeScript"],
+        "images": [], "teammates": [], "cover": "", "url": ""
+    },
+    {
         "name": "SuiteApprovals (SAS)",
+        "category": "professional",
         "cover": "",
         "description": "Oracle NetSuite - SuiteApp",
         "description_detailed": [
@@ -25,6 +60,7 @@
     },
     {
         "name": "Supply Chain Management (SCM)",
+        "category": "professional",
         "cover": "",
         "description": "Oracle NetSuite - SuiteApp (Template)",
         "description_detailed": [
@@ -49,6 +85,7 @@
     },
     {
         "name": "Warranty and Repairs Management (WRM)",
+        "category": "professional",
         "cover": "",
         "description": "Oracle NetSuite - SuiteApp (Template)",
         "description_detailed": [
@@ -73,6 +110,7 @@
     },
     {
         "name": "Transaction Email Capture (TEC)",
+        "category": "professional",
         "cover": "",
         "description": "Oracle NetSuite - SuiteApp (Template)",
         "description_detailed": [
@@ -97,6 +135,7 @@
     },
     {
         "name": "H&M Sweden Automation Use Case Development",
+        "category": "professional",
         "cover": "",
         "description": "EY GDS Philippines - H&M Sweden",
         "description_detailed": [ 
@@ -121,6 +160,7 @@
     },
     {
         "name": "Advanced Travel Insurance Chatbot using Kore.AI and ChatGPT integration",
+        "category": "professional",
         "cover": "",
         "description": "EY GDS Philippines - Proof of Concept",
         "description_detailed": [ 
@@ -145,6 +185,7 @@
     },
     {
         "name": "LeanIX Data Extraction and Reporting System",
+        "category": "professional",
         "cover": "",
         "description": "EY GDS Philippines - EY Australia",
         "description_detailed": [ 
@@ -169,6 +210,7 @@
     },
     {
         "name": "Data Engineering Reporting",
+        "category": "professional",
         "cover": "",
         "description": "EY GDS Philippines - Proof of Concept",
         "description_detailed": [ 
@@ -193,6 +235,7 @@
     },
     {
         "name": "Mercury Extract - Pending Timesheet Report Data [EY GDS Timesheet notification system (via teams)]",
+        "category": "professional",
         "cover": "",
         "description": "EY GDS Philippines - Operations Team - Proof of Concept",
         "description_detailed": [ 
@@ -217,6 +260,7 @@
     },
     {
         "name": "EY GDS Badge Notification System",
+        "category": "professional",
         "cover": "",
         "description": "EY GDS Philippines - Learning and Development Team - Proof of Concept",
         "description_detailed": [ 
@@ -241,6 +285,7 @@
     },
     {
         "name": "Ayala Sureseats Theater Booking Application",
+        "category": "professional",
         "cover": "",
         "description": "Ayala Land Inc.",
         "demoVideo": {
@@ -269,6 +314,7 @@
     },
     {
         "name": "POS System for Mekeni Food Corporation using Odoo",
+        "category": "professional",
         "cover": "",
         "description": "Mekeni Food Corporation",
         "description_detailed": [ 
@@ -340,28 +386,17 @@
         }
     },
     {
-        "name": "GachaWaif Discord Bot",
+        "name": "SilverHairBot",
         "cover": "",
-        "description": "",
-        "description_detailed": [ 
-            "String Test 1",
-            "String Test 2",
-            "String Test 3"
+        "description": "Discord bot for a private server shared with friends",
+        "description_detailed": [
+            "I added /remember after friends asked for better recall. The bot indexes my entries immediately and queues other members' submissions for my review. Members can revisit a saved topic in their own words and ask for its link as a follow-up.",
+            "Feedback on search quality and request timeouts led me to integrate DuckDuckGo search and add a model switcher."
         ],
         "images": [],
         "teammates": [],
-        "technologies": [ "Discord API", "Python" ],
-        "url": "",
-        "date": {
-            "start": {
-                "year": 2019,
-                "month": 0
-            },
-            "end": {
-                "year": 2019,
-                "month": 0
-            }
-        }
+        "technologies": ["Node.js", "discord.js", "Vector search"],
+        "url": "https://github.com/JanzenAguila/silverhairbot"
     },
     {
         "name": "Moodle web application remake",

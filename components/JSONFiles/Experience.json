@@ -4,7 +4,8 @@
         "name": "Asurion Hong Kong Limited ROHQ",
         "description": [
             "Build enterprise applications using Java, React, Vite, and SQL, including core operations tools.",
-            "Use AI-assisted development workflows and coordinate code reviews, API testing, and releases across UI, API, and SQL layers."
+            "Translate Jira acceptance criteria into implementation plans and verify AI-generated changes with Playwright before delivery.",
+            "Proposed and rolled out trunk-based development across the team. Feature and bug-fix branches now start from main, and approved production releases are tagged on main."
         ],
         "logo": "asurion-logo-white.png",
         "role": "AI-Native Software Engineer",

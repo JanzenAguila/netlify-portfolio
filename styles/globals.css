@@ -20,12 +20,10 @@ main {
 }
 
 code {
-  background: #fafafa;
-  color: #0026ff !important;
-  border-radius: 5px;
-  padding: 0.75rem;
-  font-family: Menlo, Monaco, Lucida Console, Courier New, monospace;
+  font-family: Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
 }
+
 
 .container {
   display: flex;
@@ -44,13 +42,7 @@ code {
         background: #121212 !important;
     }
 
-    code {
-        background: #808080 !important;
-        color: #ffffff !important;
-        border-radius: 5px;
-        padding: 0.75rem;
-        font-family: Menlo, Monaco, Lucida Console, Courier New, monospace;
-    }
+
 }
 
 .dark-mode {
@@ -58,23 +50,10 @@ code {
     background: #121212 !important;
 }
 
-.dark-mode code {
-    background: #808080 !important;
-    color: #ffffff !important;
-    border-radius: 5px;
-    padding: 0.75rem;
-    font-family: Menlo, Monaco, Lucida Console, Courier New, monospace;
-}
+
 
 .light-mode {
     color: black !important;
     background: #ffffff !important;
 }
 
-.light-mode code {
-    background: #fafafa !important;
-    color: #0026ff !important;
-    border-radius: 5px;
-    padding: 0.75rem;
-    font-family: Menlo, Monaco, Lucida Console, Courier New, monospace;
-}
