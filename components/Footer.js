@@ -1,7 +1,7 @@
 import styles from './Footer.module.css';
 import ReactTooltip from 'react-tooltip';
 
-import { FaMailBulk, FaGithub, FaLinkedinIn, FaSkype, FaFacebookF } from 'react-icons/fa';
+import { FaMailBulk, FaGithub, FaLinkedinIn, FaFacebookF } from 'react-icons/fa';
 const contactInfo = require('components/JSONFiles/ContactInfo.json');
 
 export default function Footer() {
@@ -12,8 +12,6 @@ export default function Footer() {
             return <FaGithub size={size} />
         else if (icon === "FaLinkedinIn")
             return <FaLinkedinIn size={size} />
-        else if (icon === "FaSkype")
-            return <FaSkype size={size} />
         else if (icon === "FaFacebookF")
             return <FaFacebookF size={size} />
     }

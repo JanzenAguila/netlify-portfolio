@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Image from 'next/image';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { FaChevronLeft, FaChevronRight, FaFacebookF, FaGithub, FaLinkedinIn, FaMailBulk, FaMoon, FaSkype, FaSun } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaFacebookF, FaGithub, FaLinkedinIn, FaMailBulk, FaMoon, FaSun } from 'react-icons/fa';
 import styles from '@styles/Portfolio.module.css';
 import ProfileChat from '@components/ProfileChat';
 
@@ -297,7 +297,6 @@ export default function Home() {
     if (icon === 'FaMailBulk') return <FaMailBulk size={size} />;
     if (icon === 'FaGithub') return <FaGithub size={size} />;
     if (icon === 'FaLinkedinIn') return <FaLinkedinIn size={size} />;
-    if (icon === 'FaSkype') return <FaSkype size={size} />;
     if (icon === 'FaFacebookF') return <FaFacebookF size={size} />;
     return null;
   };
