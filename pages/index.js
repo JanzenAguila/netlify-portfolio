@@ -549,40 +549,42 @@ export default function Home() {
             <h2>Recent Experience</h2>
             <div className={styles.timeline}>
               {timelineExperiences.map((item, idx) => (
-                <article key={item.id} className={`${styles.card} ${styles.timelineCard}`} style={{ '--delay': `${idx * 90}ms` }}>
+                <div className={styles.timelineRow} key={item.id}>
                   <span className={styles.timelineYear}>{item.start?.year}</span>
-                  <span className={styles.timelineDot} />
-                  <div className={styles.cardHeader}>
-                    <div>
-                      <h3>{item.role}</h3>
-                      <p>
-                        <strong>{item.name}</strong>
-                      </p>
-                      <p className={styles.subtle}>{formatDateRange(item.start, item.end)}</p>
-                    </div>
-                    {item.logo ? (
-                      <div className={`${styles.companyLogoFrame} ${item.id === '/#asurion' ? styles.asurionLogoFrame : ''}`}>
-                        <Image
-                          src={`/${item.logo}`}
-                          alt={`${item.name} logo`}
-                          className={`${styles.companyLogo} ${item.id === '/#asurion' ? styles.asurionLogo : ''}`}
-                          width={item.id === '/#asurion' ? 112 : 62}
-                          height={item.id === '/#asurion' ? 45 : 62}
-                          sizes={item.id === '/#asurion' ? '112px' : '62px'}
-                          loading={item.id === '/#asurion' ? 'eager' : 'lazy'}
-                        />
+                  <span className={styles.timelineMarker} aria-hidden="true" />
+                  <article className={styles.card} style={{ '--delay': `${idx * 90}ms` }}>
+                    <div className={styles.cardHeader}>
+                      <div>
+                        <h3>{item.role}</h3>
+                        <p>
+                          <strong>{item.name}</strong>
+                        </p>
+                        <p className={styles.subtle}>{formatDateRange(item.start, item.end)}</p>
                       </div>
-                    ) : null}
-                  </div>
-                  <ul>
-                    {(item.description || []).map((line) => (
-                      <li key={line}>
-                        <span dangerouslySetInnerHTML={{ __html: line }} />
-                      </li>
-                    ))}
-                  </ul>
-                  <p className={styles.tags}>{(item.technologies || []).slice(0, 8).join(' | ')}</p>
-                </article>
+                      {item.logo ? (
+                        <div className={`${styles.companyLogoFrame} ${item.id === '/#asurion' ? styles.asurionLogoFrame : ''}`}>
+                          <Image
+                            src={`/${item.logo}`}
+                            alt={`${item.name} logo`}
+                            className={`${styles.companyLogo} ${item.id === '/#asurion' ? styles.asurionLogo : ''}`}
+                            width={item.id === '/#asurion' ? 112 : 62}
+                            height={item.id === '/#asurion' ? 45 : 62}
+                            sizes={item.id === '/#asurion' ? '112px' : '62px'}
+                            loading={item.id === '/#asurion' ? 'eager' : 'lazy'}
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                    <ul>
+                      {(item.description || []).map((line) => (
+                        <li key={line}>
+                          <span dangerouslySetInnerHTML={{ __html: line }} />
+                        </li>
+                      ))}
+                    </ul>
+                    <p className={styles.tags}>{(item.technologies || []).slice(0, 8).join(' | ')}</p>
+                  </article>
+                </div>
               ))}
             </div>
           </section>

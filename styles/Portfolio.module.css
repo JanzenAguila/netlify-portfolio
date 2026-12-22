@@ -473,46 +473,55 @@
 }
 
 .timeline {
-  margin-top: 1rem;
-  position: relative;
+  --row-gap: 1rem;
+  --marker-center: 1.65rem;
   display: grid;
-  gap: 1rem;
-  padding-left: 5.2rem;
+  gap: var(--row-gap);
+  margin-top: 1rem;
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 2.55rem;
-  top: 0.35rem;
-  bottom: 0.35rem;
-  width: 2px;
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.42), rgba(148, 163, 184, 0.32));
-}
-
-.timelineCard {
-  position: relative;
+.timelineRow {
+  display: grid;
+  grid-template-columns: 4ch 0.75rem minmax(0, 1fr);
+  column-gap: clamp(0.5rem, 1.5vw, 1.25rem);
 }
 
 .timelineYear {
-  position: absolute;
-  left: -4.85rem;
-  top: 0.9rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  align-self: start;
+  margin-top: calc(var(--marker-center) - 0.5rem);
+  text-align: right;
+  font-size: 0.8rem;
+  line-height: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
 
-.timelineDot {
+.timelineMarker {
+  position: relative;
+}
+
+.timelineMarker::before,
+.timelineMarker::after {
+  content: '';
   position: absolute;
-  left: -2.95rem;
-  top: 1.1rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: linear-gradient(160deg, #60a5fa, #1d4ed8);
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+  left: 50%;
+  top: var(--marker-center);
+}
+
+.timelineRow:not(:last-child) .timelineMarker::before {
+  width: 2px;
+  height: calc(100% + var(--row-gap));
+  transform: translateX(-50%);
+  background: var(--panel-border);
+}
+
+.timelineMarker::after {
+  width: 0.65rem;
+  height: 0.65rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .card {
@@ -966,42 +975,8 @@
     grid-template-columns: 1fr;
   }
 
-  .timeline {
-    padding-left: 4.6rem;
-  }
-
-  .timeline::before {
-    left: 2.15rem;
-  }
-
-  .timelineYear {
-    left: -4.2rem;
-  }
-
-  .timelineDot {
-    left: -2.55rem;
-  }
-
   .main {
     padding-top: 1.6rem;
-  }
-}
-
-@media (max-width: 840px) {
-  .timeline {
-    padding-left: 3rem;
-  }
-
-  .timeline::before {
-    left: 1.25rem;
-  }
-
-  .timelineDot {
-    left: -1.8rem;
-  }
-
-  .timelineYear {
-    display: none;
   }
 }
 
@@ -1109,16 +1084,6 @@
   .companyLogoFrame.asurionLogoFrame {
     width: 88px;
     height: 42px;
-  }
-
-  .timeline {
-    padding-left: 0.8rem;
-  }
-
-  .timeline::before,
-  .timelineYear,
-  .timelineDot {
-    display: none;
   }
 
   .themePin {
